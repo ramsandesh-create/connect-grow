@@ -15,6 +15,10 @@ export const Route = createFileRoute("/signup")({
     meta: [
       { title: "Request access · Atrium" },
       { name: "description", content: "Create your Atrium founder or investor account." },
+      { property: "og:title", content: "Request access · Atrium" },
+      { property: "og:description", content: "Create your Atrium founder or investor account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

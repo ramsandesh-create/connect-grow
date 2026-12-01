@@ -17,6 +17,16 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/founder/pitch/new")({
   component: NewPitch,
+  head: () => ({
+    meta: [
+      { title: "Publish a pitch · Atrium" },
+      { name: "description", content: "Create a founder pitch with a video link and controlled investor access." },
+      { property: "og:title", content: "Publish a pitch · Atrium" },
+      { property: "og:description", content: "Create a founder pitch with a video link and controlled investor access." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 function NewPitch() {

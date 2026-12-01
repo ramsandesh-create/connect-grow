@@ -3,6 +3,16 @@ import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   component: Settings,
+  head: () => ({
+    meta: [
+      { title: "Account settings · Atrium" },
+      { name: "description", content: "Review your Atrium account email and role, and update your profile." },
+      { property: "og:title", content: "Account settings · Atrium" },
+      { property: "og:description", content: "Review your Atrium account email and role, and update your profile." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 function Settings() {

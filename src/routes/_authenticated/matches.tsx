@@ -10,6 +10,16 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/matches")({
   component: MatchesPage,
+  head: () => ({
+    meta: [
+      { title: "Matches · Atrium" },
+      { name: "description", content: "Review mutual matches, incoming interest, and signals sent from your Atrium account." },
+      { property: "og:title", content: "Matches · Atrium" },
+      { property: "og:description", content: "Review mutual matches, incoming interest, and signals sent from your Atrium account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 interface Signal {

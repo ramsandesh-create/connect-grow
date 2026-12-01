@@ -9,23 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
-import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
-import { Route as AuthenticatedMatchesRouteImport } from './routes/_authenticated/matches'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedInvestorIndexRouteImport } from './routes/_authenticated/investor/index'
+import { Route as AuthenticatedMatchesRouteImport } from './routes/_authenticated/matches'
+import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedFounderIndexRouteImport } from './routes/_authenticated/founder/index'
-import { Route as AuthenticatedInvestorFounderIdRouteImport } from './routes/_authenticated/investor/founder/$id'
-import { Route as AuthenticatedFounderPitchNewRouteImport } from './routes/_authenticated/founder/pitch/new'
+import { Route as AuthenticatedInvestorIndexRouteImport } from './routes/_authenticated/investor/index'
 import { Route as AuthenticatedFounderPitchIdRouteImport } from './routes/_authenticated/founder/pitch/$id'
+import { Route as AuthenticatedFounderPitchNewRouteImport } from './routes/_authenticated/founder/pitch/new'
+import { Route as AuthenticatedInvestorFounderIdRouteImport } from './routes/_authenticated/investor/founder/$id'
 
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -33,23 +37,14 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedMatchesRoute = AuthenticatedMatchesRouteImport.update({
@@ -57,27 +52,32 @@ const AuthenticatedMatchesRoute = AuthenticatedMatchesRouteImport.update({
   path: '/matches',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedInvestorIndexRoute =
-  AuthenticatedInvestorIndexRouteImport.update({
-    id: '/investor/',
-    path: '/investor/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedFounderIndexRoute =
   AuthenticatedFounderIndexRouteImport.update({
     id: '/founder/',
     path: '/founder/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedInvestorFounderIdRoute =
-  AuthenticatedInvestorFounderIdRouteImport.update({
-    id: '/investor/founder/$id',
-    path: '/investor/founder/$id',
+const AuthenticatedInvestorIndexRoute =
+  AuthenticatedInvestorIndexRouteImport.update({
+    id: '/investor/',
+    path: '/investor/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFounderPitchIdRoute =
+  AuthenticatedFounderPitchIdRouteImport.update({
+    id: '/founder/pitch/$id',
+    path: '/founder/pitch/$id',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedFounderPitchNewRoute =
@@ -86,10 +86,10 @@ const AuthenticatedFounderPitchNewRoute =
     path: '/founder/pitch/new',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedFounderPitchIdRoute =
-  AuthenticatedFounderPitchIdRouteImport.update({
-    id: '/founder/pitch/$id',
-    path: '/founder/pitch/$id',
+const AuthenticatedInvestorFounderIdRoute =
+  AuthenticatedInvestorFounderIdRouteImport.update({
+    id: '/investor/founder/$id',
+    path: '/investor/founder/$id',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -192,18 +192,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -213,25 +206,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/onboarding': {
-      id: '/_authenticated/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/matches': {
@@ -241,18 +234,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMatchesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+    '/_authenticated/onboarding': {
+      id: '/_authenticated/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/investor/': {
-      id: '/_authenticated/investor/'
-      path: '/investor'
-      fullPath: '/investor/'
-      preLoaderRoute: typeof AuthenticatedInvestorIndexRouteImport
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/founder/': {
@@ -262,11 +255,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFounderIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/investor/founder/$id': {
-      id: '/_authenticated/investor/founder/$id'
-      path: '/investor/founder/$id'
-      fullPath: '/investor/founder/$id'
-      preLoaderRoute: typeof AuthenticatedInvestorFounderIdRouteImport
+    '/_authenticated/investor/': {
+      id: '/_authenticated/investor/'
+      path: '/investor'
+      fullPath: '/investor/'
+      preLoaderRoute: typeof AuthenticatedInvestorIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/founder/pitch/$id': {
+      id: '/_authenticated/founder/pitch/$id'
+      path: '/founder/pitch/$id'
+      fullPath: '/founder/pitch/$id'
+      preLoaderRoute: typeof AuthenticatedFounderPitchIdRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/founder/pitch/new': {
@@ -276,11 +276,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFounderPitchNewRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/founder/pitch/$id': {
-      id: '/_authenticated/founder/pitch/$id'
-      path: '/founder/pitch/$id'
-      fullPath: '/founder/pitch/$id'
-      preLoaderRoute: typeof AuthenticatedFounderPitchIdRouteImport
+    '/_authenticated/investor/founder/$id': {
+      id: '/_authenticated/investor/founder/$id'
+      path: '/investor/founder/$id'
+      fullPath: '/investor/founder/$id'
+      preLoaderRoute: typeof AuthenticatedInvestorFounderIdRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
   }

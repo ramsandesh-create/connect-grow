@@ -14,6 +14,10 @@ export const Route = createFileRoute("/login")({
     meta: [
       { title: "Sign in · Atrium" },
       { name: "description", content: "Sign in to your Atrium account." },
+      { property: "og:title", content: "Sign in · Atrium" },
+      { property: "og:description", content: "Sign in to your Atrium account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

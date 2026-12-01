@@ -14,6 +14,16 @@ import { Heart, CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/investor/founder/$id")({
   component: FounderDetail,
+  head: () => ({
+    meta: [
+      { title: "Founder profile · Atrium" },
+      { name: "description", content: "Review a founder's company profile and pitches, then signal mutual interest on Atrium." },
+      { property: "og:title", content: "Founder profile · Atrium" },
+      { property: "og:description", content: "Review a founder's company profile and pitches, then signal mutual interest on Atrium." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 const FEEDBACK_TAGS = [

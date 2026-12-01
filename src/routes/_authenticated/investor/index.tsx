@@ -7,6 +7,16 @@ import { MatchScore } from "@/components/match-score";
 
 export const Route = createFileRoute("/_authenticated/investor/")({
   component: InvestorDiscover,
+  head: () => ({
+    meta: [
+      { title: "Discover founders · Atrium" },
+      { name: "description", content: "Browse founder profiles ranked against your investment focus and check size." },
+      { property: "og:title", content: "Discover founders · Atrium" },
+      { property: "og:description", content: "Browse founder profiles ranked against your investment focus and check size." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 interface Founder {

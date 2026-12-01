@@ -5,6 +5,16 @@ import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/_authenticated/founder/pitch/$id")({
   component: PitchDetail,
+  head: () => ({
+    meta: [
+      { title: "Pitch details · Atrium" },
+      { name: "description", content: "Review a published pitch, view activity, and track structured investor feedback." },
+      { property: "og:title", content: "Pitch details · Atrium" },
+      { property: "og:description", content: "Review a published pitch, view activity, and track structured investor feedback." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 interface Pitch {

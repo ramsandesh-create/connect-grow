@@ -19,6 +19,16 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
   component: OnboardingPage,
+  head: () => ({
+    meta: [
+      { title: "Set up your profile · Atrium" },
+      { name: "description", content: "Choose founder or investor and complete the profile that powers your Atrium account." },
+      { property: "og:title", content: "Set up your profile · Atrium" },
+      { property: "og:description", content: "Choose founder or investor and complete the profile that powers your Atrium account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 function OnboardingPage() {

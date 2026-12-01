@@ -7,6 +7,16 @@ import { Plus, Eye, Lock, Globe, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/founder/")({
   component: FounderDashboard,
+  head: () => ({
+    meta: [
+      { title: "Founder pitches · Atrium" },
+      { name: "description", content: "Manage, publish, and review access to your fundraising pitches on Atrium." },
+      { property: "og:title", content: "Founder pitches · Atrium" },
+      { property: "og:description", content: "Manage, publish, and review access to your fundraising pitches on Atrium." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 interface Pitch {

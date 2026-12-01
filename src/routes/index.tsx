@@ -13,6 +13,13 @@ export const Route = createFileRoute("/")({
         content:
           "A curated room for founders and investors. Pitch on your terms, match by mutual interest, get structured feedback that helps you raise.",
       },
+      { property: "og:title", content: "Atrium — Where founders and capital meet" },
+      {
+        property: "og:description",
+        content: "A curated fundraising room with controlled pitch access and mutual-interest matching.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });
